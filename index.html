@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Маленькое чудо</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: Georgia, serif;
+    background:
+        radial-gradient(ellipse at 50% 0%, #28533d, transparent 65%),
+        linear-gradient(160deg, #071b16, #102d23 55%, #071711);
+    color: #fff8e9;
+}
+
+.snow {
+    position: fixed;
+    top: -20px;
+    color: #fff;
+    opacity: .4;
+    pointer-events: none;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translateY(110vh) translateX(25px);
+    }
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.download-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    padding: 19px 32px;
+    min-height: 65px;
+    border: 1px solid #e2c477;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #a77b38, #e2c477, #a77b38);
+    background-size: 200% 200%;
+    color: #10251a;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow:
+        0 8px 30px #0005,
+        0 0 22px #e2c47722;
+    transition:
+        transform .25s ease,
+        box-shadow .25s ease,
+        background-position .5s ease;
+    animation: buttonAppear .8s ease both;
+}
+
+.download-button:hover {
+    transform: translateY(-4px);
+    background-position: 100% 50%;
+    box-shadow:
+        0 12px 35px #0006,
+        0 0 30px #e2c47755;
+}
+
+.download-button:active {
+    transform: scale(.96);
+    box-shadow: 0 3px 12px #0005;
+}
+
+.download-icon {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    transition: transform .3s ease;
+}
+
+.download-button:hover .download-icon {
+    transform: translateY(3px);
+}
+
+@keyframes buttonAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .download-button {
+        padding: 17px 25px;
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <a class="download-button"
+       href="app-debug.apk"
+       download="app-debug.apk">
+
+        <svg class="download-icon"
+             viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="2"
+             stroke-linecap="round"
+             stroke-linejoin="round">
+
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <path d="m7 10 5 5 5-5"/>
+            <path d="M12 15V3"/>
+
+        </svg>
+
+        Скачать приложение
+    </a>
+</div>
+
+<script>
+for (let i = 0; i < 25; i++) {
+    const snow = document.createElement("div");
+    snow.className = "snow";
+    snow.textContent = "❄";
+
+    snow.style.left = Math.random() * 100 + "vw";
+    snow.style.fontSize = 8 + Math.random() * 12 + "px";
+    snow.style.animationDuration = 8 + Math.random() * 15 + "s";
+    snow.style.animationDelay = -Math.random() * 20 + "s";
+
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
